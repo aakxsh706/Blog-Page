@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} — Antigravity{% endblock %}
+{% block content %}
+<div class="post-page">
+    <div class="post-header">
+        <div class="post-cat-badge">{{ post.category }}</div>
+        <h1 class="post-title">{{ post.title }}</h1>
+        <div class="post-meta-row">
+            <span>✦ {{ post.username }}</span>
+            <span>◌ {{ post.created_at[:10] }}</span>
+            <span>◎ {{ post.like_count }} orbits</span>
+        </div>
+    </div>
+
+    <div class="post-body">{{ post.content }}</div>
+
+    <div class="post-actions">
+        <form method="POST" action="{{ url_for('like_post', post_id=post.id) }}" style="display:inline">
+            <button type="submit" class="btn-like {% if user_liked %}liked{% endif %}">
+                {% if user_liked %}◎ Orbiting{% else %}○ Orbit this{% endif %} · {{ post.like_count }}
+            </button>
+        </form>
+        {% if session.user_id == post.author_id %}
+        <a href="{{ url_for('edit_post', post_id=post.id) }}" class="btn-ghost">Edit</a>
+        <form method="POST" action="{{ url_for('delete_post', post_id=post.id) }}" style="display:inline" onsubmit="return confirm('Delete this post?')">
+            <button type="submit" class="btn-danger">Delete</button>
+        </form>
+        {% endif %}
+        <a href="{{ url_for('index') }}" class="btn-ghost">← Back</a>
+    </div>
+
+    <section class="comments-section">
+        <h3 class="comments-title">◈ Transmissions ({{ comments|length }})</h3>
+        {% for c in comments %}
+        <div class="comment-card">
+            <div class="comment-meta">
+                <span class="comment-author">✦ {{ c.username }}</span>
+                <span class="comment-time">{{ c.created_at[:16] }}</span>
+            </div>
+            <p class="comment-body">{{ c.content }}</p>
+        </div>
+        {% endfor %}
+
+        {% if session.username %}
+        <form class="comment-form" method="POST" action="{{ url_for('add_comment', post_id=post.id) }}">
+            <textarea name="content" class="form-textarea" placeholder="Transmit your thoughts into orbit..." required rows="3"></textarea>
+            <button type="submit" class="btn-launch">Transmit ✦</button>
+        </form>
+        {% else %}
+        <div class="login-prompt">
+            <a href="{{ url_for('login') }}">Login</a> to leave a transmission.
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Login — Antigravity{% endblock %}
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-planet">⊕</div>
+        <h2 class="auth-title">Re-enter Orbit</h2>
+        <p class="auth-sub">Welcome back, space traveler.</p>
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" name="username" class="form-input" placeholder="your_callsign" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-input" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-launch btn-full">Enter Orbit ✦</button>
+        </form>
+        <p class="auth-switch">New to space? <a href="{{ url_for('register') }}">Register here</a></p>
+        <p class="auth-hint">Demo: admin / admin123</p>
+    </div>
+</div>
+{% endblock %}

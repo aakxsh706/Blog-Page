@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Launch New Post{% endblock %}
+{% block content %}
+<div class="form-page">
+    <div class="form-header">
+        <h1>🚀 Launch a Post</h1>
+        <p>Your words will float freely in the void of the internet.</p>
+    </div>
+    <form method="POST" class="post-form">
+        <div class="form-group">
+            <label class="form-label">Mission Title</label>
+            <input type="text" name="title" class="form-input" placeholder="Give your post a name..." required>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Category</label>
+            <select name="category" class="form-input">
+                {% for cat in ['General','Philosophy','Writing','Science','Technology','Creative'] %}
+                <option value="{{ cat }}">{{ cat }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Content Payload</label>
+            <textarea name="content" class="form-textarea" rows="10" placeholder="Write something that defies gravity..." required></textarea>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-launch">Launch into Orbit ✦</button>
+            <a href="{{ url_for('index') }}" class="btn-ghost">Abort Mission</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

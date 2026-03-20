@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Antigravity Blog — Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">
+            <span class="float-word">Float</span>
+            <span class="float-word delay1">Beyond</span>
+            <span class="float-word delay2">Gravity</span>
+        </h1>
+        <p class="hero-sub">Ideas in orbit. Thoughts unbound. Writing without weight.</p>
+        {% if active_category is defined %}
+        <div class="active-filter">Browsing: <strong>{{ active_category }}</strong> · <a href="{{ url_for('index') }}">Clear filter</a></div>
+        {% endif %}
+    </div>
+    <div class="hero-planet">
+        <div class="planet"></div>
+        <div class="planet-ring"></div>
+        <div class="moon"></div>
+    </div>
+</section>
+
+<section class="posts-grid">
+    {% if not posts %}
+    <div class="empty-orbit">
+        <div class="orbit-symbol">🪐</div>
+        <p>No posts in this orbit yet. Be the first to launch one.</p>
+    </div>
+    {% endif %}
+    {% for post in posts %}
+    <article class="post-card" style="--delay: {{ loop.index0 * 0.08 }}s">
+        <div class="card-cat">{{ post.category }}</div>
+        <h2 class="card-title"><a href="{{ url_for('post', post_id=post.id) }}">{{ post.title }}</a></h2>
+        <p class="card-excerpt">{{ post.content[:140] }}{% if post.content|length > 140 %}…{% endif %}</p>
+        <div class="card-meta">
+            <span class="meta-author">✦ {{ post.username }}</span>
+            <span class="meta-date">{{ post.created_at[:10] }}</span>
+            <span class="meta-stats">
+                <span>◎ {{ post.like_count }}</span>
+                <span>◈ {{ post.comment_count }}</span>
+            </span>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}
