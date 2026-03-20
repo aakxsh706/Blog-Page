@@ -237,6 +237,7 @@ def category(cat):
     ''', (cat,)).fetchall()
     return render_template('index.html', posts=posts, active_category=cat)
 
+init_db()
+
 if __name__ == '__main__':
-    init_db()
     app.run(debug=True)
